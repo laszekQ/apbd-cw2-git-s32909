@@ -211,3 +211,7 @@ FakesAssemblies/
 
 # Idea
 .idea/
+
+.ConsoleApp/obj/
+.ConsoleApp/bin/
+.ConsoleApp/.idea/
