@@ -27,4 +27,9 @@ public class User
         LastName = lastName;
         UserType = userType;
     }
+
+    public void ChangeUserType(EUserTypes userType)
+    {
+        UserType = userType;
+    }
 }
