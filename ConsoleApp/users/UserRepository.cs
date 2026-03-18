@@ -21,17 +21,22 @@ public class UserRepository
         Users.AddLast(new User(firstName, lastName, userType));
     }
 
-    public User? GetUser(string firstName, string lastName)
+    public void RemoveUser(User user)
     {
-        var user = Users.FirstOrDefault(u => u.FirstName == firstName && u.LastName == lastName);
+        Users.Remove(user);
+    }
+
+    public User? GetUser(int id)
+    {
+        var user = Users.FirstOrDefault(u => u.GetId() == id);
         if(user == null)
-            Console.Error.WriteLine($"User {firstName} {lastName} not found");
+            Console.Error.WriteLine($"User {id} not found");
         return user;
     }
 
-    public void ChangeUserType(string firstName, string lastName, EUserTypes userType)
+    public void ChangeUserType(int id, EUserTypes userType)
     {
-        var user = GetUser(firstName, lastName);
+        var user = GetUser(id);
         if(user != null)
             user.ChangeUserType(userType);
     }

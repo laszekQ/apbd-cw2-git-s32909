@@ -28,6 +28,11 @@ public class User
         UserType = userType;
     }
 
+    public int GetId()
+    {
+        return Id;
+    }
+
     public void ChangeUserType(EUserTypes userType)
     {
         UserType = userType;
