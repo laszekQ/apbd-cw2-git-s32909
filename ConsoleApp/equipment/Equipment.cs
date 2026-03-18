@@ -17,4 +17,14 @@ public class Equipment
         Status = EStatus.Available;
         Description = "";
     }
+
+    public int GetId()
+    {
+        return Id;
+    }
+
+    public void SetStatus(EStatus status)
+    {
+        Status = status;
+    }
 }
