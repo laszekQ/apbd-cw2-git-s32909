@@ -2,7 +2,7 @@ namespace ConsoleApp.rental;
 
 public static class RentalPolicies
 {
-    public static double PenaltyPerDay { get; set; } = 0.75;
+    public static double PenaltyPerDay { get; private set; } = 0.75;
 
     public static void ChangePenalty(double penalty)
     {
