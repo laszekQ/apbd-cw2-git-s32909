@@ -22,7 +22,7 @@ public class EquipmentRepository
     public Equipment? GetEquipment(int equipmentId)
     {
         foreach (var equipment in Equipments)
-            if (equipment.GetId() == equipmentId)
+            if (equipment.Id == equipmentId)
                 return equipment;
         return null;
     }
