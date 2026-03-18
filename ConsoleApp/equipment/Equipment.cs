@@ -4,7 +4,7 @@ using ConsoleApp.equipment.enums;
 public class Equipment
 {
     private static int Count { get; set; }
-    private int Id { get; }
+    public int Id { get; private set; }
 
     public string Name { get; protected set; }
     public string Description { get; protected set; }
@@ -16,5 +16,10 @@ public class Equipment
         Name = $"Equipment {Id}";
         Status = EStatus.Available;
         Description = "";
+    }
+
+    public void SetStatus(EStatus status)
+    {
+        Status = status;
     }
 }
