@@ -1,4 +1,5 @@
 using ConsoleApp.equipment;
+using ConsoleApp.rental;
 
 namespace ConsoleApp.CLI;
 
@@ -37,6 +38,14 @@ public static class ConsoleUi
     {
         String s = "";
         s += equipment.Id + "\t|\t" + equipment.Name + "\t|\t" + equipment.Description + "\t|\t" + equipment.Status;
+        Console.WriteLine(s);
+    }
+
+    public static void PrintRental(Rental rental)
+    {
+        String s = "";
+        s += rental.RentalUser + "\t|\t" + rental.Equipment.Name + " " + rental.Equipment.Id +
+             "\t|\t" + rental.RentalDate + "\t|\t" + rental.DueDate;
         Console.WriteLine(s);
     }
 }

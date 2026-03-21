@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "tlK2YBS5YqM=",
+  "dgSpecHash": "iXEMtqwckn4=",
   "success": true,
   "projectFilePath": "/home/laszek/apbd-cw2-git-s32909/ConsoleApp/ConsoleApp.csproj",
-  "expectedPackageFiles": [],
+  "expectedPackageFiles": [
+    "/home/laszek/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.4/microsoft.aspnetcore.app.ref.10.0.4.nupkg.sha512"
+  ],
   "logs": []
 }

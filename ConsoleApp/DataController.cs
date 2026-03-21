@@ -29,6 +29,18 @@ public class DataController
         }
     }
 
+    public int GetUserId(String firstName, String lastName)
+    {
+        User? u = UserRepo.GetUser(firstName, lastName);
+        if (u == null)
+        {
+            Console.Error.WriteLine("User not found: " + firstName + " " + lastName);
+            return -1;
+        }
+        int id = u.Id;
+        return id;
+    }
+
     public void AddEquipment(String type, String name, String desc, String att1, String att2)
     {
         switch (type)
