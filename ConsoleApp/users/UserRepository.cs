@@ -2,7 +2,7 @@ using ConsoleApp.users.enums;
 
 namespace ConsoleApp.users;
 
-public class UserRepository
+public class UserRepository : IUserRepo
 {
     private LinkedList<User> Users { get; set; }
 

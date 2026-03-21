@@ -1,6 +1,6 @@
 namespace ConsoleApp.equipment;
 
-public class EquipmentRepository
+public class EquipmentRepository : IEquipmentRepo
 {
     private LinkedList<Equipment> Equipments { get; set; }
 

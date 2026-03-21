@@ -4,7 +4,7 @@ using ConsoleApp.users;
 
 namespace ConsoleApp.rental;
 
-public class RentalRepository
+public class RentalRepository : IRentalRepo
 {
     private Dictionary<User, LinkedList<Rental>> Rentals { get; set; }
 
