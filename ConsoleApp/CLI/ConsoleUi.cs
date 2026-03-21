@@ -31,21 +31,23 @@ public static class ConsoleUi
 
     public static void Separator()
     {
-        Console.WriteLine("==============================");
+        Console.WriteLine("==========================================================================================");
     }
 
     public static void PrintEquipment(Equipment equipment)
     {
         String s = "";
-        s += equipment.Id + "\t|\t" + equipment.Name + "\t|\t" + equipment.Description + "\t|\t" + equipment.Status;
+        s += equipment.Id.ToString().PadLeft(5) + " | " + equipment.Name.PadLeft(15) + " | " + equipment.Description.PadLeft(30) + 
+             " | " + equipment.Status.ToString().PadRight(10);
         Console.WriteLine(s);
     }
 
     public static void PrintRental(Rental rental)
     {
         String s = "";
-        s += rental.RentalUser + "\t|\t" + rental.Equipment.Name + " " + rental.Equipment.Id +
-             "\t|\t" + rental.RentalDate + "\t|\t" + rental.DueDate;
+        s += rental.RentalUser.FirstName.PadLeft(15) + " | " + rental.RentalUser.LastName.PadLeft(15) + " | " +
+             rental.Equipment.Name.PadLeft(15) + " | " + rental.Equipment.Id.ToString().PadLeft(5) + " | " +
+             rental.RentalDate.ToString().PadLeft(10) + " | " + rental.DueDate.ToString().PadRight(10);
         Console.WriteLine(s);
     }
 }

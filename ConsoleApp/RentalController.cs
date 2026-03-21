@@ -47,7 +47,7 @@ public class RentalController
 
         if (e.Status == EStatus.Unavailable || e.Status == EStatus.Taken)
         {
-            Console.WriteLine($"Equipment is already taken");
+            Console.WriteLine($"Equipment cannot be rented");
             return;
         }
 
@@ -57,10 +57,17 @@ public class RentalController
             if (!r.Returned)
                 rentCount++;
         if (u.UserType == EUserTypes.Student && rentCount >= 2)
+        {
             Console.WriteLine($"{u.FirstName} {u.LastName} is a student and can't rent more than 2 items!");
+            return;
+        }
+
         if (u.UserType == EUserTypes.Teacher && rentCount >= 5)
+        {
             Console.WriteLine($"{u.FirstName} {u.LastName} is a teacher and can't rent more than 5 items!");
-        
+            return;
+        }
+
         RentalRepository.Rent(u, e, d);
     }
 
@@ -152,7 +159,7 @@ public class RentalController
                     active.AddLast(r);
         LinkedList<Rental> overdue = GetOverdueRentals();
 
-        String s = $"Total rentals count: {rentals.Count()}\nActive: {active.Count}\ntAmong them overdue: {overdue.Count}";
+        String s = $"Total rentals count: {rentals.Count()}\nActive: {active.Count}\n\tAmong them overdue: {overdue.Count}";
         return s;
     }
 }

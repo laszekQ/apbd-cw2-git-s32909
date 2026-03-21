@@ -1,4 +1,5 @@
 using ConsoleApp.equipment;
+using ConsoleApp.equipment.enums;
 using ConsoleApp.users;
 
 namespace ConsoleApp.rental;
@@ -31,6 +32,7 @@ public class Rental
     {
         ReturnDate = returnDate;
         Returned = true;
+        Equipment.SetStatus(EStatus.Available);
         if (ReturnDate > DueDate)
         {
             ReturnedOnTime = false;

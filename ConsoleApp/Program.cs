@@ -1,8 +1,10 @@
 ﻿using ConsoleApp;
 using ConsoleApp.CLI;
 using ConsoleApp.equipment;
+using ConsoleApp.equipment.enums;
 using ConsoleApp.rental;
 using ConsoleApp.users;
+using ConsoleApp.users.enums;
 
 UserRepository userRepository = new UserRepository();
 EquipmentRepository equipmentRepository = new EquipmentRepository();
@@ -10,6 +12,19 @@ RentalRepository rentalRepository = new RentalRepository();
 
 DataController dataController = new DataController(userRepository, equipmentRepository);
 RentalController rentalController = new RentalController(rentalRepository, equipmentRepository, userRepository);
+
+// DUMMY DATA
+userRepository.AddUser("Alex", "Undersky", EUserTypes.Student);
+userRepository.AddUser("Jan", "Kowalski", EUserTypes.Teacher);
+
+equipmentRepository.AddEquipment(new Laptop("Asus FX506LI", "Asus", EStatus.Available, "IntelCore i10", 16));
+equipmentRepository.AddEquipment(new Camera("Canon", "Cannon",  EStatus.Available, 48, EResolution.FullHd));
+equipmentRepository.AddEquipment(new Projector("Hitachi", "Hitachi Magic Projector", EStatus.Available, 80, EConnectionType.Hdmi));
+equipmentRepository.AddEquipment(new Camera("Canon", "Cannon",  EStatus.Available, 48, EResolution.FullHd));
+equipmentRepository.AddEquipment(new Projector("Hitachi", "Hitachi Magic Projector", EStatus.Available, 80, EConnectionType.Hdmi));
+equipmentRepository.AddEquipment(new Camera("Canon", "Cannon",  EStatus.Available, 48, EResolution.FullHd));
+equipmentRepository.AddEquipment(new Projector("Hitachi", "Hitachi Magic Projector", EStatus.Unavailable, 80, EConnectionType.Hdmi));
+
 
 ConsoleUi.PrintCommands();
 
