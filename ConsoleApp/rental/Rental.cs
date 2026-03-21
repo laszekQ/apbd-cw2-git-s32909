@@ -12,6 +12,7 @@ public class Rental
     public DateOnly ReturnDate { get; private set; }
     public DateOnly DueDate { get; private set; }
     
+    public bool Returned { get; private set; } = false;
     public bool ReturnedOnTime { get; private set; }
     public double LatePenalty { get; private set; }
     public bool PenaltyPaid { get; private set; }
@@ -29,6 +30,7 @@ public class Rental
     public bool ReturnItem(DateOnly returnDate)
     {
         ReturnDate = returnDate;
+        Returned = true;
         if (ReturnDate > DueDate)
         {
             ReturnedOnTime = false;

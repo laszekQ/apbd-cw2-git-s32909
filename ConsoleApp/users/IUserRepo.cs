@@ -9,6 +9,7 @@ public interface IUserRepo
     public void RemoveUser(User user);
 
     public User? GetUser(int id);
+    public User? GetUser(String firstName, String lastName);
     public void ChangeUserType(int id, EUserTypes userType);
     public void ChangeUserType(User user, EUserTypes userType);
 }

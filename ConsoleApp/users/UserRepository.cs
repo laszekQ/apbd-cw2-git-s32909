@@ -25,12 +25,16 @@ public class UserRepository : IUserRepo
     {
         Users.Remove(user);
     }
+    
+    public User? GetUser(String firstName, String lastName)
+    {
+        var user = Users.FirstOrDefault(u => u.FirstName == firstName && u.LastName == lastName);
+        return user;
+    }
 
     public User? GetUser(int id)
     {
         var user = Users.FirstOrDefault(u => u.Id == id);
-        if(user == null)
-            Console.Error.WriteLine($"User {id} not found");
         return user;
     }
 
