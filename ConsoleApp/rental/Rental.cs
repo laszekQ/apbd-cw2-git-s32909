@@ -32,10 +32,7 @@ public class Rental
         if (ReturnDate > DueDate)
         {
             ReturnedOnTime = false;
-            
-            double daysLate = DueDate.Year *  365 + DueDate.Month * 30 + DueDate.Day;
-                    daysLate -= ReturnDate.Year * 365 + ReturnDate.Month * 30 + ReturnDate.Day;
-            LatePenalty = RentalPolicies.PenaltyPerDay * daysLate;
+            LatePenalty = RentalPolicies.CalculatePenalty(returnDate, DueDate);
             return false;
         }
         return true;
