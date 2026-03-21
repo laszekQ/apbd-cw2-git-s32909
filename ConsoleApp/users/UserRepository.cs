@@ -28,7 +28,7 @@ public class UserRepository
 
     public User? GetUser(int id)
     {
-        var user = Users.FirstOrDefault(u => u.GetId() == id);
+        var user = Users.FirstOrDefault(u => u.Id == id);
         if(user == null)
             Console.Error.WriteLine($"User {id} not found");
         return user;

@@ -4,8 +4,8 @@ namespace ConsoleApp.users;
 
 public class User
 {
-    private static int count = 0;
-    private int Id { get; }
+    private static int Count { get; set; }
+    public int Id { get; private set; }
     
     public string FirstName { get; private set; }
     public string LastName { get; private set; }
@@ -14,7 +14,7 @@ public class User
 
     public User()
     {
-        Id = count++;
+        Id = Count++;
         FirstName = "";
         LastName = "";
         UserType = EUserTypes.Default;
@@ -22,15 +22,10 @@ public class User
 
     public User(string firstName, string lastName, EUserTypes userType)
     {
-        Id = count++;
+        Id = Count++;
         FirstName = firstName;
         LastName = lastName;
         UserType = userType;
-    }
-
-    public int GetId()
-    {
-        return Id;
     }
 
     public void ChangeUserType(EUserTypes userType)
