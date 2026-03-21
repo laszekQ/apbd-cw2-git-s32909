@@ -151,6 +151,17 @@ public class RentalController
 
     public String GenerateSummary()
     {
+        String s = "";
+        s += $"Total users count: {UserRepository.GetUsers().Count}\n";
+        var users = UserRepository.GetUsers();
+        int teach = 0, stud = 0;
+        foreach (User user in users)
+            if(user.UserType == EUserTypes.Teacher)
+                teach++;
+            else if(user.UserType == EUserTypes.Student)
+                stud++;
+        s += $"\tAmongThem:\n\t\tTeachers: {teach}\n\t\tStudents: {stud}\n";
+        
         var rentals = RentalRepository.GetRentals();
         LinkedList<Rental> active = new LinkedList<Rental>();
         foreach (LinkedList<Rental> lr in rentals)
@@ -159,7 +170,7 @@ public class RentalController
                     active.AddLast(r);
         LinkedList<Rental> overdue = GetOverdueRentals();
 
-        String s = $"Total rentals count: {rentals.Count()}\nActive: {active.Count}\n\tAmong them overdue: {overdue.Count}";
+        s += $"Total rentals count: {rentals.Count()}\nActive: {active.Count}\n\tAmong them overdue: {overdue.Count}";
         return s;
     }
 }

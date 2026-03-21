@@ -15,7 +15,9 @@ RentalController rentalController = new RentalController(rentalRepository, equip
 
 // DUMMY DATA
 userRepository.AddUser("Alex", "Undersky", EUserTypes.Student);
+userRepository.AddUser("Mateusz", "Gogloza", EUserTypes.Student);
 userRepository.AddUser("Jan", "Kowalski", EUserTypes.Teacher);
+userRepository.AddUser("Andrzej", "Kminic", EUserTypes.Teacher);
 
 equipmentRepository.AddEquipment(new Laptop("Asus FX506LI", "Asus", EStatus.Available, "IntelCore i10", 16));
 equipmentRepository.AddEquipment(new Camera("Canon", "Cannon",  EStatus.Available, 48, EResolution.FullHd));
@@ -25,6 +27,26 @@ equipmentRepository.AddEquipment(new Projector("Hitachi", "Hitachi Magic Project
 equipmentRepository.AddEquipment(new Camera("Canon", "Cannon",  EStatus.Available, 48, EResolution.FullHd));
 equipmentRepository.AddEquipment(new Projector("Hitachi", "Hitachi Magic Projector", EStatus.Unavailable, 80, EConnectionType.Hdmi));
 
+// DEMONSTRATION
+// RENTAL
+rentalController.Rent("0", "0", "2026-09-15");
+Console.Write("\n");
+
+// INVALID RENTAL (EXCEEDING LIMIT)
+rentalController.Rent("0", "1", "2026-09-15");
+rentalController.Rent("0", "2", "2026-09-15");
+Console.Write("\n");
+
+// RETURN ON TIME
+rentalController.Return("0", "0", "2026-09-14");
+Console.Write("\n");
+
+// DELAYED RETURN
+rentalController.Return("0", "1", "2026-09-25");
+Console.Write("\n");
+
+// REPORT
+Console.WriteLine(rentalController.GenerateSummary());
 
 ConsoleUi.PrintCommands();
 
