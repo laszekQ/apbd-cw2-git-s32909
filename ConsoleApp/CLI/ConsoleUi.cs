@@ -1,8 +1,8 @@
 namespace ConsoleApp.CLI;
 
-public class ConsoleUI
+public static class ConsoleUi
 {
-    private void PrintCommands()
+    public static void PrintCommands()
     {
         Console.WriteLine("--- Commands ---");
         Console.WriteLine("ADD USER FirstName LastName Type" +
@@ -21,7 +21,7 @@ public class ConsoleUI
         Console.WriteLine("HELP");
     }
 
-    private void Separator()
+    public static void Separator()
     {
         Console.WriteLine("==============================");
     }
