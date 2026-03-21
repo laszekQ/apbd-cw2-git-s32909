@@ -17,6 +17,8 @@ Such approach allows us to decouple Controllers and Repos.
 <br>
 While Repos and Contrs both have methods with similiar names, Controllers handle logic like following the rules for renting and finding correct Users and Equipment from the data entered by the user,
 whereas Repositories just execute the method the Controller asked for without checking much.
+### Why two controllers
+Because otherwise we would have a "God Entity" that does everything, so I decided to divide it into DataController which gives access to the data inside UserRepo and EquipRepo, and RentalController which allows to manipulate rentals.
 ### Why LinkedLists
 Because most of the time we gon't really need to access something by index and adding and removing elements from linkedlists is faster than it is from arrays.
 

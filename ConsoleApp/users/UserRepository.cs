@@ -25,6 +25,11 @@ public class UserRepository : IUserRepo
     {
         Users.Remove(user);
     }
+
+    public LinkedList<User> GetUsers()
+    {
+        return Users;
+    }
     
     public User? GetUser(String firstName, String lastName)
     {
